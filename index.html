@@ -15,7 +15,7 @@
 
   <label>Home Team Lead (use negative if losing): <input id="home_score_diff" type="number" min="-28" max="28" value="0"></label>
   <label>Time left in the 4th quarter: <input id="minutes" type="number" min="0" max="15" value="15" aria-label="Minutes"> min <input id="seconds" type="number" min="0" max="59" value="0" aria-label="Seconds"> sec</label>
-  <label>Home Team Spread (e.g., 2.5 if favored): <input id="spread_line" type="number" min="-21" max="21" value="-2.5" step="0.5"></label>
+  <label>Home Team Spread (e.g., -2.5 if favored): <input id="spread_line" type="number" min="-21" max="21" value="-2.5" step="0.5"></label>
   <label>Possession: <select id="home_has_possession">
       <option value="1">Home</option>
       <option value="0">Away</option>
@@ -70,7 +70,7 @@
         possession ? -yardsToGo : yardsToGo,
         homeTimeouts,
         awayTimeouts,
-        spread
+        -spread
       ];
 
       var total = bias;
