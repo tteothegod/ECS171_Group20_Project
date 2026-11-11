@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NFL Win Probability in the 4th quarter:</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; }
+    label { display: block; margin: 10px 0; }
+    input { width: 90px; box-sizing: border-box; }
+    #probText { font-size: 24px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>NFL Win Probability in the 4th quarter:</h2>
+  <p>Home team's chance of winning: <span id="probText">50%</span></p>
+
+  <label>Score difference: <input id="home_score_diff" type="number" min="-28" max="28" value="0"></label>
+  <label>Time left in the 4th quarter: <input id="minutes" type="number" min="0" max="15" value="15" aria-label="Minutes"> min <input id="seconds" type="number" min="0" max="59" value="0" aria-label="Seconds"> sec</label>
+  <label>Pregame spread: <input id="spread_line" type="number" min="-21" max="21" value="-2.5" step="0.5"></label>
+  <label>Possession: <select id="home_has_possession">
+      <option value="1">Home</option>
+      <option value="0">Away</option>
+    </select></label>
+  <label>Yards to opponent endzone: <input id="yards_to_endzone" type="number" min="1" max="99" value="50"></label>
+  <label>Down: <input id="down" type="number" min="1" max="4" value="1"></label>
+  <label>Yards to go: <input id="ydstogo" type="number" min="1" max="30" value="10"></label>
+  <label>Home timeouts: <input id="ht" type="number" min="0" max="3" value="3"></label>
+  <label>Away timeouts: <input id="at" type="number" min="0" max="3" value="3"></label>
+
+  <script>
+    // Keep these model values in the same order as feature_cols in TrainedModels.ipynb.
+    var means = [1.0544521725332558, 413.4629889191548, 29.70806336445138,
+      0.49604633327162617, 50.071351122629785, 0.015655991325734534,
+      0.047787797847301194, 2.2678179462089756, 2.2697220532621056,
+      1.4899637690741279];
+    var stds = [13.559356824160433, 271.5614799853172, 479.9650166067915,
+      0.4999843682750501, 24.508085855591776, 2.2599476508027214,
+      9.499278134288694, 0.9118850426544407, 0.9499147049633586,
+      6.240090001234292];
+    var weights = [4.160351045416565, 0.03362775331950183, -0.4236627730929177,
+      0.9090784664821653, 0.23131035787511214, 0.4714316755384174,
+      0.1475725008576011, 0.11663908688845025, -0.14569447813113384,
+      0.3839001257180514];
+    var bias = 0.38665378916227894;
+
+    function update() {
+      var score = Number(document.getElementById("home_score_diff").value);
+      var minutes = Number(document.getElementById("minutes").value);
+      var seconds = Number(document.getElementById("seconds").value);
+      if (minutes === 15) {
+        document.getElementById("seconds").max = 0;
+        seconds = 0;
+        document.getElementById("seconds").value = 0;
+      } else {
+        document.getElementById("seconds").max = 59;
+      }
+      var time = minutes * 60 + seconds;
+      var spread = Number(document.getElementById("spread_line").value);
+      var possession = Number(document.getElementById("home_has_possession").value);
+      var yardsToEndzone = Number(document.getElementById("yards_to_endzone").value);
+      var down = Number(document.getElementById("down").value);
+      var yardsToGo = Number(document.getElementById("ydstogo").value);
+      var homeTimeouts = Number(document.getElementById("ht").value);
+      var awayTimeouts = Number(document.getElementById("at").value);
+      var values = [
+        score,
+        time,
+        Math.sign(score) * time,
+        possession,
+        possession ? yardsToEndzone : 100 - yardsToEndzone,
+        possession ? -down : down,
+        possession ? -yardsToGo : yardsToGo,
+        homeTimeouts,
+        awayTimeouts,
+        spread
+      ];
+
+      var total = bias;
+      for (var i = 0; i < values.length; i++) {
+        total += weights[i] * (values[i] - means[i]) / stds[i];
+      }
+
+      var chance = 100 / (1 + Math.exp(-total));
+      document.getElementById("probText").textContent = chance.toFixed(1) + "%";
+    }
+
+    document.querySelectorAll("input, select").forEach(function (input) {
+      input.addEventListener("input", update);
+    });
+    update();
+  </script>
+</body>
+</html>
