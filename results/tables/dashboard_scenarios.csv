@@ -1,6 +1,0 @@
-scenario,similar plays,actual win rate,LR (without score_time_ratio),LR (without score_time_ratio) + iso,LR (all 11 features),LR (all 11 features) + iso
-"Home up 1, 0:05 left, home ball",77,0.987,0.681,0.713,0.761,0.761
-"Home up 3, 2:00 left, away ball at own 25",927,0.592,0.533,0.528,0.592,0.621
-"Home down 3, 0:30 left, home ball at opp 10",76,0.605,0.45,0.47,0.399,0.433
-"Home up 7, 1:00 left, away ball",460,0.939,0.909,0.945,0.932,0.947
-"Tied, 15:00 left, home ball midfield",124,0.605,0.651,0.675,0.658,0.703
