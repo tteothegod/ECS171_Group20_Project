@@ -1,0 +1,5 @@
+model,Platt min,Platt max,% test plays in tails,% confident and correct,LL change from tails,LL change from middle
+XGBoost,0.0405,0.964,42.5092,42.1897,0.009,-0.0032
+Random Forest,0.0456,0.9591,44.6494,44.298,0.0106,-0.0021
+Logistic Regression,0.0401,0.9628,45.3362,45.0487,0.0119,-0.0056
+SVM,0.022,0.9799,20.7475,20.7315,0.0006,-0.0351
