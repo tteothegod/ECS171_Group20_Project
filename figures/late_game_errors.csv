@@ -1,0 +1,7 @@
+situation,plays,actual offense win %,LR,LR + Isotonic,XGBoost,Random Forest,SVM + Platt
+"Leads 1-8, defense 0 TOs",244,96.3,90.3,90.7,90.5,95.6,91.6
+"Leads 1-8, defense has TOs",157,97.5,87.9,88.5,87.0,91.4,88.9
+Tied,146,81.5,63.3,63.3,59.3,66.9,64.2
+"Trails 1-3, inside opp 35",124,62.1,48.8,48.7,53.9,55.5,42.1
+"Trails 1-3, outside opp 35",293,31.7,38.4,38.6,39.5,38.0,32.5
+Trails 4-8,480,12.3,16.0,15.5,18.7,21.2,12.8
