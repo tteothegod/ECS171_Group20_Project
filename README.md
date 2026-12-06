@@ -20,7 +20,9 @@ Repository: https://github.com/tteothegod/ECS171_Group20_Project
 | `nfl_q4_cleaned.csv` | Preprocessed fourth-quarter plays used for model training and evaluation. |
 | `pbp_2018_2023_q4.parquet` | Cached fourth-quarter NFL play-by-play data. |
 | `model_outputs.joblib` | Trained model results, probability predictions, split data, feature names, and game-group identifiers. |
-| `figures/` | Generated EDA, calibration, reliability, bootstrap, and diagnostic outputs. |
+| `results/plots/` | Generated EDA and calibration plots. |
+| `results/tables/` | Generated machine-readable CSV and JSON results. |
+| `figures/` | Internal joblib calibration artifacts. |
 | `index.html` | Static browser demo of the tuned logistic-regression model. |
 
 ## Data
@@ -105,14 +107,14 @@ Run the notebooks in this order:
 
 1. Open `PreProcess_EDA.ipynb`.
    - If `pbp_2018_2023_q4.parquet` is missing, the notebook downloads the 2018--2023 data and creates the cache.
-   - Run all cells to reproduce `nfl_q4_cleaned.csv`, EDA results, and `figures/q4_eda_emp_wp_hist.png`.
+   - Run all cells to reproduce `nfl_q4_cleaned.csv`, EDA results, and `results/plots/q4_eda_emp_wp_hist.png`.
 
 2. Open `TrainedModels.ipynb`.
    - Run all cells to read the cleaned CSV, perform grouped splits and hyperparameter tuning, and write `model_outputs.joblib`.
    - Randomized searches use 25 iterations for the base models and may take time on slower machines.
 
 3. Open `Calibration.ipynb`.
-   - Run all cells to load `model_outputs.joblib`, fit the calibrators, and generate the calibration tables and figures in `figures/`.
+   - Run all cells to load `model_outputs.joblib`, fit the calibrators, and generate the calibration tables in `results/tables/` and plots in `results/plots/`.
 
 ## Running the Web Demo
 
@@ -132,12 +134,12 @@ The demo can also be opened directly as a local HTML file, although an HTTP serv
 
 ## Key Generated Outputs
 
-- `figures/calibration_summary.csv`: test-set metrics for uncalibrated, Platt-scaled, and isotonic models
-- `figures/calibration_by_time.csv`: calibration metrics in fourth-quarter time buckets
-- `figures/bootstrap_deltas.csv`: bootstrap calibration improvements and confidence intervals
-- `figures/isotonic_diagnostics.csv`: isotonic calibration learning and boundary diagnostics
-- `figures/late_game_errors.csv`: model errors by late-game situation
-- `figures/platt_tails.csv`: Platt-scaling behavior at probability tails
-- `figures/dashboard_scenarios.csv`: example scenario predictions
-- `figures/reliability_diagrams.png`: reliability diagrams and probability histograms
-- `figures/calibration_learning_curves.png`: calibration performance as calibration-set size grows
+- `results/tables/calibration_summary.csv`: test-set metrics for uncalibrated, Platt-scaled, and isotonic models
+- `results/tables/calibration_by_time.csv`: calibration metrics in fourth-quarter time buckets
+- `results/tables/bootstrap_deltas.csv`: bootstrap calibration improvements and confidence intervals
+- `results/tables/isotonic_diagnostics.csv`: isotonic calibration learning and boundary diagnostics
+- `results/tables/late_game_errors.csv`: model errors by late-game situation
+- `results/tables/platt_tails.csv`: Platt-scaling behavior at probability tails
+- `results/tables/dashboard_scenarios.csv`: example scenario predictions
+- `results/plots/reliability_diagrams.png`: reliability diagrams and probability histograms
+- `results/plots/calibration_learning_curves.png`: calibration performance as calibration-set size grows
