@@ -22,8 +22,7 @@ Repository: https://github.com/tteothegod/ECS171_Group20_Project
 | `model_outputs.joblib` | Trained model results, probability predictions, split data, feature names, and game-group identifiers. |
 | `results/plots/` | Generated EDA and calibration plots. |
 | `results/tables/` | Generated machine-readable CSV and JSON results. |
-| `figures/` | Internal joblib calibration artifacts. |
-| `index.html` | Static browser demo of the tuned logistic-regression model. |
+| `index.html` | Static browser demo of the sigmoid-kernel SVM with optional Platt calibration. |
 
 ## Data
 
@@ -41,7 +40,7 @@ To keep features in the home-team reference frame, possession, field position, t
 
 ## Features
 
-The final models uses 11 features:
+The final models use 11 features:
 
 1. `home_score_diff`
 2. `quarter_seconds_remaining`
@@ -118,7 +117,7 @@ Run the notebooks in this order:
 
 ## Running the Web Demo
 
-The demo in `index.html` contains a compact logistic-regression implementation and runs entirely in the browser.
+The demo in `index.html` contains a self-contained implementation of the sigmoid-kernel SVM and runs entirely in the browser. It lets you switch between the uncalibrated model and Platt-calibrated probabilities.
 
 Start a local HTTP server from the repository root:
 
